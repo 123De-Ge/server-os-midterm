@@ -7,3 +7,4 @@
 | Zaw Ye Yint Htoo | Zaw Ye Yint Htoo(johnfredifire-sys) | 6705142041 | 
 | Khin Sandar htun | Khin Sandar(6705142033-ux) | 6705142033 |
 | Arnt Htoo Lwin | Mr F(123-DeGe)| 6705142035 |
+| Rissit Biswas | Rizzit-7 | 6705142002 |
