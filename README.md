@@ -1,4 +1,3 @@
-# server-os-midterm
 # Server-OS-Morning Class
 # Group- Twizz
 | Name | Username | ID |
