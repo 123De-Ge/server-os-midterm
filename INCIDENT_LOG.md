@@ -91,7 +91,7 @@ zone 255.in-addr.arpa/IN: loaded serial 1
 ```
 - **Found/proved by:** Arnt Htoo Lwin
 
-  ---
+---
 
 ## Fault 2: Firewall blocking DNS traffic
 
