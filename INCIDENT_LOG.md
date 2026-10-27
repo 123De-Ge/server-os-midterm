@@ -18,11 +18,11 @@ Company / domain: novapeak
 
 - **Symptom (what we observed):**
 Command:
-  ```
+```
 named-checkconf -z
-  ```
+```
 Result:
-  ```
+```
 zone novapeak.lab/IN: loading from master file /etc/bind/db.MISSING failed: file not found
 zone novapeak.lab/IN: not loaded due to errors.
 _default/novapeak.lab/IN: file not found
@@ -31,12 +31,12 @@ zone localhost/IN: loaded serial 2
 zone 127.in-addr.arpa/IN: loaded serial 1
 zone 0.in-addr.arpa/IN: loaded serial 1
 zone 255.in-addr.arpa/IN: loaded serial 1
-  ```
+```
 BIND9 could not load the forward DNS zone because its configuration referenced a missing zone file.
 - **Hypothesis (what we suspected and why):**
 The forward zone in /etc/bind/named.conf.local is pointing to a file called db.MISSING that might not exist.
 - **Proof (the command that confirmed the cause):**
-  ```
+```
 root@ubuntu:~$ cat /etc/bind/named.conf.local
 zone "novapeak.lab" {
         type master;
@@ -64,7 +64,7 @@ total 56
 -rw-r--r-- 1 root bind  102 Oct 27 16:54 named.conf.options
 -rw-r----- 1 bind bind  100 Oct 27 16:54 rndc.key
 -rw-r--r-- 1 root root 1317 Aug 18  2025 zones.rfc1918
-  ```
+```
 There is no such file "db.MISSING" under "/etc/bind". In "/etc/bind/named.conf.local", it refrenced "db.MISSING" which does not exist while the intended file "db.novapeak.lab"
 - **Fix (what we changed):**
 Opened the configuration:
@@ -80,7 +80,7 @@ To:
 file "/etc/bind/db.novapeak.lab";
 ```
 - **Confirmation (output showing it now works):**
-  ```
+```
 root@ubuntu:~$ named-checkconf -z
 zone novapeak.lab/IN: loaded serial 2024010101
 zone 19.168.192.in-addr.arpa/IN: loaded serial 2024010101
@@ -88,7 +88,7 @@ zone localhost/IN: loaded serial 2
 zone 127.in-addr.arpa/IN: loaded serial 1
 zone 0.in-addr.arpa/IN: loaded serial 1
 zone 255.in-addr.arpa/IN: loaded serial 1
-  ```
+```
 - **Found/proved by:** Arnt Htoo Lwin
 
   ---
@@ -96,15 +96,15 @@ zone 255.in-addr.arpa/IN: loaded serial 1
 ## Fault 2: Firewall blocking DNS traffic
 
 - **Symptom (what we observed):**
-  ```
+```
 dig @192.168.19.10 ns1.novapeak.lab A +short
 dig @192.168.19.10 www.novapeak.lab A +short
 dig @192.168.19.10 mail.novapeak.lab A +short
 dig @192.168.19.10 api.novapeak.lab A +short
 dig @192.168.19.10 -x 192.168.19.10 +short
-  ```
+```
 After writing above the output shows no servers could be reached and time out.
-  ```
+```
 ;; communications error to 192.168.19.10#53: timed out
 ;; communications error to 192.168.19.10#53: timed out
 ;; communications error to 192.168.19.10#53: timed out
@@ -145,39 +145,39 @@ After writing above the output shows no servers could be reached and time out.
 ; (1 server found)
 ;; global options: +cmd
 ;; no servers could be reached
-  ```
+```
 - **Hypothesis (what we suspected and why):**
 The DNS service might be running, but a firewall rule could be blocking incoming DNS requests on UDP port 53. A service can be configured correctly and still be unreachable if network traffic is blocked.
 - **Proof (the command that confirmed the cause):**
-  ```
+```
   iptables -S
-  ```
+```
 Found one rule:
-  ```
+```
 -A INPUT -p udp -m udp --dport 53 -j DROP
-  ```
+```
 - **Fix (what we changed):**
 Remove the blocking rule by running this command:
-  ```
+```
 iptables -D INPUT -p udp -m udp --dport 53 -j DROP
-  ```
+```
 - **Confirmation (output showing it now works):**
 Commands:
-  ```
+```
 dig @192.168.19.10 ns1.novapeak.lab A +short
 dig @192.168.19.10 www.novapeak.lab A +short
 dig @192.168.19.10 mail.novapeak.lab A +short
 dig @192.168.19.10 api.novapeak.lab A +short
 dig @192.168.19.10 -x 192.168.19.10 +short
-  ```
+```
 Output:
-  ```
+```
 192.168.19.10
 192.168.19.20
 192.168.19.30
 192.168.19.40
 ns1.novapeak.lab.
-  ```
+```
 - **Found/proved by:** Arnt Htoo Lwin
 
 ---
@@ -185,7 +185,7 @@ ns1.novapeak.lab.
 ## Fault 3: Incorrect A record for the API server
 
 - **Symptom (what we observed):**
-  ```
+```
 root@ubuntu:~$ cat /etc/bind/db.novapeak.lab
 $TTL 3600
 @ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800 3600 )
@@ -206,7 +206,7 @@ $TTL 3600
 - **Hypothesis (what we suspected and why):**
 In "/etc/bind/db.novapeak.lab", "api IN 192.168.19.1" but in "/etc/bind/db.novapeak.lab.rev", "40 IN PTR api.novapeak.lab.". This shows that those two are not matching. And also when I ran the checker command, "api expected 192.168.19.40" this line is indicating api should be 192.168.19.40.
 - **Proof (the command that confirmed the cause):**
-  ```
+```
 root@ubuntu:~$ dig @192.168.19.10 api.novapeak.lab A +short
 192.168.19.1
 root@ubuntu:~$ cat /etc/bind/db.novapeak.lab
@@ -245,7 +245,7 @@ api IN A 192.168.19.40
 ```
 We did not only change the line "api IN 192.168.19.40", we also increment serial from 2024010101 to 2024010102 because as we researched, we should increment serial everytime we make a change to the file.(But, we tried without changing serial, it is still worked, may be because of the environment)
 - **Confirmation (output showing it now works):**
-  ```
+```
 root@ubuntu:~$ dig @192.168.19.10 api.novapeak.lab A +short
 192.168.19.1
 root@ubuntu:~$ python3 /root/grading/check_lab.py --group lab01 --phase build
@@ -258,7 +258,7 @@ root@ubuntu:~$ python3 /root/grading/check_lab.py --group lab01 --phase build
   [ 2.0/2 ] C7   pool+netmask correct
   [   2/2 ] C8   gateway advertised correctly
   .......
-  ```
+```
 - **Found/proved by:** Arnt Htoo Lwin
 
 ---
@@ -266,7 +266,7 @@ root@ubuntu:~$ python3 /root/grading/check_lab.py --group lab01 --phase build
 ## Fault 4: DHCP advertising the wrong DNS server
 
 - **Symptom (what we observed):**
-  ```
+```
 root@ubuntu:~$ python3 /root/grading/check_lab.py --group lab01 --phase build
   [   2/2 ] C4   named-checkconf -z clean; named-checkzone clean
   [   2/2 ] C5   dhcpd -t clean; service running
@@ -280,11 +280,11 @@ root@ubuntu:~$ python3 /root/grading/check_lab.py --group lab01 --phase build
   [   1/1 ] C10  company domain advertised
   [   0/3 ] C11  using the leased resolver 8.8.8.8, www did not resolve to 192.168.19.20 (got nothing). If the leased resolver is a public one, that is the integration bug.
   --------------------------------------------------
-  ```
+```
 - **Hypothesis (what we suspected and why):**
   As we read from the checker, "option domain-name-servers 8.8.8.8;" is expected to be 192.168.19.10(Company's DNS).
 - **Proof (the command that confirmed the cause):**
-  ```
+```
 root@ubuntu:~$ cat /etc/dhcp/dhcpd.conf
 option domain-name "novapeak.lab";
 default-lease-time 3600;
@@ -295,7 +295,7 @@ subnet 192.168.19.0 netmask 255.255.255.0 {
         option routers 192.168.19.1;
         option domain-name-servers 8.8.8.8;
 }
-  ```
+```
 - **Fix (what we changed):**
 Opened the configuration:
 ```
@@ -326,7 +326,7 @@ subnet 192.168.19.0 netmask 255.255.255.0 {
 }
 ```
 - **Confirmation (output showing it now works):**
-  ```
+```
 root@ubuntu:~$ python3 /root/grading/check_lab.py --group lab01 --phase build
   [   2/2 ] C4   named-checkconf -z clean; named-checkzone clean
   [   2/2 ] C5   dhcpd -t clean; service running
@@ -343,7 +343,7 @@ root@ubuntu:~$ python3 /root/grading/check_lab.py --group lab01 --phase build
   TOTAL: 25.0 / 25
 root@ubuntu:~$ grep -n "domain-name-servers" /etc/dhcp/dhcpd.conf
 8:      option domain-name-servers 192.168.19.10;
-  ```
+```
 - **Found/proved by:** Arnt Htoo Lwin
 
 ---
