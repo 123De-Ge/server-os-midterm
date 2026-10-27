@@ -1,0 +1,615 @@
+Script started on 2026-10-27 15:28:19+00:00 [TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="131" LINES="39"]
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[01;32mroot@ubuntu[00m:[01;34m~[00m$ [7mpython3 /root/grading/check_lab.py --group lab01 --phase build[27m [A[01;32mroot@ubuntu[00m:[01;34m~[00m$ python3 /root/grading/check_lab.py --group lab01 --phase build [A[01;32mroot@ubuntu[00m:[01;34m~[00m$ python3 /root/grading/check_lab.py --group lab01 --phase buil[Kd
+[?2004l  [   1/2 ] C4   named-checkconf -z FAILED; named-checkzone clean
+  [   2/2 ] C5   dhcpd -t clean; service running
+  [   0/2 ] C1   client cannot reach named at 192.168.19.10 (timeout/no status). Check listen-on, allow-query, firewall, and that it serves on lan0.
+  [ 0.0/3 ] C2   ns1 expected 192.168.19.10 got nothing; www expected 192.168.19.20 got nothing; mail expected 192.168.19.30 got nothing; api expected 192.168.19.40 got nothing
+  [   0/2 ] C3   reverse lookup of 192.168.19.10 did not return ns1 (got nothing). Check the reverse zone and its PTR.
+  [   3/3 ] C6   client obtained a lease: 192.168.19.104
+  [ 2.0/2 ] C7   pool+netmask correct
+  [   2/2 ] C8   gateway advertised correctly
+  [   0/3 ] C9   DHCP advertises 8.8.8.8, expected the company DNS 192.168.19.10 -- this is the integration the whole project is about
+  [   1/1 ] C10  company domain advertised
+  [   0/3 ] C11  using the leased resolver 8.8.8.8, www did not resolve to 192.168.19.20 (got nothing). If the leased resolver is a public one, that is the integration bug.
+  --------------------------------------------------
+  TOTAL: 11.0 / 25
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mip -br addr[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ ip -br addr
+[A
+[?2004llo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             172.30.1.2/24 fe80::a22d:d8d:1300:f1e9/64 
+docker0          DOWN           172.17.0.1/16 
+lan0@if4         UP             192.168.19.10/24 fe80::e8d6:ff:feba:43d9/64 
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mip route[27mip route
+[?2004ldefault via 172.30.1.1 dev enp1s0 proto dhcp src 172.30.1.2 metric 1002 mtu 1450 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.30.1.0/24 dev enp1s0 proto dhcp scope link src 172.30.1.2 metric 1002 mtu 1450 
+192.168.19.0/24 dev lan0 proto kernel scope link src 192.168.19.10 
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [7msystemctl status bind9 --no-pager[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ systemctl status bind9 --no-pager
+[A
+[?2004l[0;1;32m●[0m named.service - BIND Domain Name Server
+     Loaded: loaded (]8;;file://ubuntu/usr/lib/systemd/system/named.service/usr/lib/systemd/system/named.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Tue 2026-10-27 15:28:33 UTC; 1min 24s ago
+       Docs: ]8;;man:named(8)man:named(8)]8;;
+   Main PID: 2451 (named)
+     Status: "[0;1;36mrunning[0m"
+      Tasks: 5 (limit: 2237)
+     Memory: 22.0M (peak: 22.2M)
+        CPU: 35ms
+     CGroup: /system.slice/named.service
+             └─[0;38;5;245m2451 /usr/sbin/named -f -u bind[0m
+
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …7#53
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …4#53
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …3#53
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …4#53
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …2#53
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …1#53
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …9#53
+Oct 27 15:28:33 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving …0#53
+Oct 27 15:28:33 ubuntu named[2451]: network unreachable resolving './NS/…d#53
+Oct 27 15:28:33 ubuntu named[2451]: [0;1;39mresolver priming query complete: failure[0m
+Hint: Some lines were ellipsized, use -l to show in full.
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7msystemctl status isc-dhcp-server --no-pager[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ systemctl status isc-dhcp-server --no-pager
+[A
+[?2004l[0;1;32m●[0m isc-dhcp-server.service - ISC DHCP IPv4 server
+     Loaded: loaded (]8;;file://ubuntu/usr/lib/systemd/system/isc-dhcp-server.service/usr/lib/systemd/system/isc-dhcp-server.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Tue 2026-10-27 15:28:33 UTC; 1min 34s ago
+       Docs: ]8;;man:dhcpd(8)man:dhcpd(8)]8;;
+   Main PID: 2456 (dhcpd)
+      Tasks: 1 (limit: 2237)
+     Memory: 3.8M (peak: 4.0M)
+        CPU: 5ms
+     CGroup: /system.slice/isc-dhcp-server.service
+             └─[0;38;5;245m2456 dhcpd -user dhcpd -group dhcpd -f -4 -pf /run/dhcp-serve…[0m
+
+Oct 27 15:28:33 ubuntu dhcpd[2456]: Sending on   LPF/lan0/22:c5:ba:ee:85…0/24
+Oct 27 15:28:33 ubuntu dhcpd[2456]: Sending on   Socket/fallback/fallback-net
+Oct 27 15:28:33 ubuntu dhcpd[2456]: Server starting service.
+Oct 27 15:29:26 ubuntu dhcpd[2456]: DHCPDISCOVER from 46:d9:99:6f:02:25 …lan0
+Oct 27 15:29:27 ubuntu dhcpd[2456]: DHCPOFFER on 192.168.19.104 to 46:d9…lan0
+Oct 27 15:29:27 ubuntu dhcpd[2456]: DHCPREQUEST for 192.168.19.104 (192.…lan0
+Oct 27 15:29:27 ubuntu dhcpd[2456]: DHCPACK on 192.168.19.104 to 46:d9:9…lan0
+Oct 27 15:29:33 ubuntu dhcpd[2456]: [0;38;5;245mreuse_lease: lease age 6 (secs) unde….104[0m
+Oct 27 15:29:33 ubuntu dhcpd[2456]: DHCPREQUEST for 192.168.19.104 from …lan0
+Oct 27 15:29:33 ubuntu dhcpd[2456]: DHCPACK on 192.168.19.104 to 46:d9:9…lan0
+Hint: Some lines were ellipsized, use -l to show in full.
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7m [27m [7m [27m [7m [27m   [7mls -l /etc/bind/[27m  ls -l /etc/bind/  
+[?2004ltotal 56
+-rw-r--r-- 1 root root 2928 Oct  9 16:07 bind.keys
+-rw-r--r-- 1 root root  255 Aug 21  2025 db.0
+-rw-r--r-- 1 root root  271 Aug 18  2025 db.127
+-rw-r--r-- 1 root root  237 Aug 18  2025 db.255
+-rw-r--r-- 1 root root  353 Aug 18  2025 db.empty
+-rw-r--r-- 1 root root  270 Aug 18  2025 db.local
+-rw-r--r-- 1 bind bind  212 Oct 27 15:28 db.novapeak.lab
+-rw-r--r-- 1 bind bind  233 Oct 27 15:28 db.novapeak.lab.rev
+-rw-r--r-- 1 root bind  458 Aug 21  2025 named.conf
+-rw-r--r-- 1 root bind  498 Aug 18  2025 named.conf.default-zones
+-rw-r--r-- 1 root bind  159 Oct 27 15:28 named.conf.local
+-rw-r--r-- 1 root bind  102 Oct 27 15:28 named.conf.options
+-rw-r----- 1 bind bind  100 Oct 27 15:28 rndc.key
+-rw-r--r-- 1 root root 1317 Aug 18  2025 zones.rfc1918
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [7mls -l /etc/bind/[27m                [7mcat /etc/bind/named.conf[27mcat /etc/bind/named.conf
+[?2004l// This is the primary configuration file for the BIND DNS server named.
+//
+// Please read /usr/share/doc/bind9/README.Debian for information on the
+// structure of BIND configuration files in Debian, *BEFORE* you customize
+// this configuration file.
+//
+// If you are just adding zones, please do that in /etc/bind/named.conf.local
+
+include "/etc/bind/named.conf.options";
+include "/etc/bind/named.conf.local";
+include "/etc/bind/named.conf.default-zones";
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [7mcat /etc/bind/named.conf.options[27mcat /etc/bind/named.conf.options
+[?2004loptions {
+	directory "/var/cache/bind";
+	listen-on { any; };
+	allow-query { any; };
+	recursion no;
+};
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mcat /etc/bind/named.conf.local[27mcat /etc/bind/named.conf.local
+[?2004lzone "novapeak.lab" {
+	type master;
+	file "/etc/bind/db.MISSING";
+};
+
+zone "19.168.192.in-addr.arpa" {
+	type master;
+	file "/etc/bind/db.novapeak.lab.rev";
+};
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkconf -z[27mnamed-checkconf -z
+[?2004lzone novapeak.lab/IN: loading from master file /etc/bind/db.MISSING failed: file not found
+zone novapeak.lab/IN: not loaded due to errors.
+_default/novapeak.lab/IN: file not found
+zone 19.168.192.in-addr.arpa/IN: loaded serial 2024010101
+zone localhost/IN: loaded serial 2
+zone 127.in-addr.arpa/IN: loaded serial 1
+zone 0.in-addr.arpa/IN: loaded serial 1
+zone 255.in-addr.arpa/IN: loaded serial 1
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [7mnano /etc/bind/named.conf.local          --->fix by changing [27m[01;32mroot@ubuntu[00m:[01;34m~[00m$ nano /etc/bind/named.conf.local          --->fix by changing 
+[?2004lnano: unrecognized option '---'
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnano /etc/bind/named.conf.local[27mnano /etc/bind/named.conf.local
+[?2004l[?2004h[?1049h[22;0;0t[1;39r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[37;32H(B[0;7m[ Reading... ](B[m[37;31H(B[0;7m[ Read 9 lines ](B[m[H(B[0;7m  GNU nano 7.2 [13b/etc/bind/named.conf.local [21b [1;76H(B[m[38d(B[0;7m^G(B[m Help[38;16H(B[0;7m^O(B[m Write Out   (B[0;7m^W(B[m Where Is    (B[0;7m^K(B[m Cut[38;61H(B[0;7m^T(B[m Execute[39d(B[0;7m^X(B[m Exit[39;16H(B[0;7m^R(B[m Read File   (B[0;7m^\(B[m Replace     (B[0;7m^U(B[m Paste[61G(B[0;7m^J(B[m Justify[2dzone "novapeak.lab" {[3;8H[38;5;208m[1K [39m(B[mtype master;[4;8H[38;5;208m[1K [39m(B[mfile "/etc/bind/db.MISSING";[5d};[7dzone "19.168.192.in-addr.arpa" {[8;8H[38;5;208m[1K [39m(B[mtype master;[9;8H[38;5;208m[1K [39m(B[mfile "/etc/bind/db.novapeak.lab.rev";[10d};[2d[?12l[?25h[?25l[?12l[?25h[3d[?25l[?12l[?25h[4d[?25l[?12l[?25h[4;37H[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25hG[?25l[1;56H(B[0;7m*[76G(B[m[?12l[?25h[4;34H";[K[?25l[?12l[?25h";[K[?25l[?12l[?25h";[K[?25l[?12l[?25hS";[K[?25l[?12l[?25h";[K[?25l[?12l[?25h";[K[?25l[?12l[?25h";[K[?25l[?12l[?25h";[K[?25l[?12l[?25h";[K[?25l[?12l[?25h";[K[?25ldb.novapeak.lab";[37d[K[4;40H[?12l[?25h[?25l[?12l[?25h"[?25l[?12l[?25h;[?25l[?12l[?25h[5d[?25l[?12l[?25h}[?25l[?12l[?25h[6d[?25l[?12l[?25h[7dz[?25l[?12l[?25h[8d[?25l[?12l[?25h[9d[?25l[?12l[?25h[10d}[?25l[?12l[?25h[11d[?25l[?12l[?25h[?25l[37d(B[0;7mSave modified buffer? [54b [38;1H Y(B[m Yes[K[39d(B[0;7m N(B[m No  [39;16H (B[0;7m^C(B[m Cancel[K[37;23H[?12l[?25h[?25l[38d(B[0;7m^G(B[m Help[38;20H(B[0;7mM-D(B[m DOS Format     (B[0;7mM-A(B[m Append[38;58H(B[0;7mM-B(B[m Backup File[39d(B[0;7m^C(B[m Cancel[17G   (B[0;7mM-M(B[m Mac Format     (B[0;7mM-P(B[m Prepend[39;58H(B[0;7m^T(B[m Browse[37d(B[0;7mFile Name to Write: /etc/bind/named.conf.local(B[m[?12l[?25h[?25l[37;31H[1K (B[0;7m[ Writing... ](B[m[K[1;56H(B[0;7m [76G(B[m[37;31H(B[0;7m[ Wrote 9 lines ](B[m[J[39d[?12l[?25h[39;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mcat /etc/bind/named.conf.local[27mcat /etc/bind/named.conf.local
+[?2004lzone "novapeak.lab" {
+	type master;
+	file "/etc/bind/db.novapeak.lab";
+};
+
+zone "19.168.192.in-addr.arpa" {
+	type master;
+	file "/etc/bind/db.novapeak.lab.rev";
+};
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkconf -z[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ named-checkconf -z
+[A
+[?2004lzone novapeak.lab/IN: loaded serial 2024010101
+zone 19.168.192.in-addr.arpa/IN: loaded serial 2024010101
+zone localhost/IN: loaded serial 2
+zone 127.in-addr.arpa/IN: loaded serial 1
+zone 0.in-addr.arpa/IN: loaded serial 1
+zone 255.in-addr.arpa/IN: loaded serial 1
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mpython3 /root/grading/check_lab.py --group lab01 --phase build[27m 
+[A[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ python3 /root/grading/check_lab.py --group lab01 --phase build 
+[A
+[?2004l  [   2/2 ] C4   named-checkconf -z clean; named-checkzone clean
+  [   2/2 ] C5   dhcpd -t clean; service running
+  [   0/2 ] C1   client cannot reach named at 192.168.19.10 (timeout/no status). Check listen-on, allow-query, firewall, and that it serves on lan0.
+  [ 0.0/3 ] C2   ns1 expected 192.168.19.10 got nothing; www expected 192.168.19.20 got nothing; mail expected 192.168.19.30 got nothing; api expected 192.168.19.40 got nothing
+  [   0/2 ] C3   reverse lookup of 192.168.19.10 did not return ns1 (got nothing). Check the reverse zone and its PTR.
+  [   3/3 ] C6   client obtained a lease: 192.168.19.104
+  [ 2.0/2 ] C7   pool+netmask correct
+  [   2/2 ] C8   gateway advertised correctly
+  [   0/3 ] C9   DHCP advertises 8.8.8.8, expected the company DNS 192.168.19.10 -- this is the integration the whole project is about
+  [   1/1 ] C10  company domain advertised
+  [   0/3 ] C11  using the leased resolver 8.8.8.8, www did not resolve to 192.168.19.20 (got nothing). If the leased resolver is a public one, that is the integration bug.
+  --------------------------------------------------
+  TOTAL: 12.0 / 25
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mgrep -nE 'zone|type|file' /etc/bind/named.conf.local[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ grep -nE 'zone|type|file' /etc/bind/named.conf.local
+[A
+[?2004l[32m[K1[m[K[36m[K:[m[K[01;31m[Kzone[m[K "novapeak.lab" {
+[32m[K2[m[K[36m[K:[m[K	[01;31m[Ktype[m[K master;
+[32m[K3[m[K[36m[K:[m[K	[01;31m[Kfile[m[K "/etc/bind/db.novapeak.lab";
+[32m[K6[m[K[36m[K:[m[K[01;31m[Kzone[m[K "19.168.192.in-addr.arpa" {
+[32m[K7[m[K[36m[K:[m[K	[01;31m[Ktype[m[K master;
+[32m[K8[m[K[36m[K:[m[K	[01;31m[Kfile[m[K "/etc/bind/db.novapeak.lab.rev";
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mcat /etc/bind/db.novapeak.lab[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ cat /etc/bind/db.novapeak.lab
+[A
+[?2004l$TTL 3600
+@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800 3600 )
+@ IN NS ns1.novapeak.lab.
+ns1 IN A 192.168.19.10
+www IN A 192.168.19.20
+mail IN A 192.168.19.30
+api IN A 192.168.19.1
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mcat /etc/bind/db.novapeak.lab.rev[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ cat /etc/bind/db.novapeak.lab.rev
+[A
+[?2004l$TTL 3600
+@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800 3600 )
+@ IN NS ns1.novapeak.lab.
+10 IN PTR ns1.novapeak.lab.
+20 IN PTR www.novapeak.lab.
+30 IN PTR mail.novapeak.lab.
+40 IN PTR api.novapeak.lab.
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkzone novapeak.lab /etc/bind/db.novapeak.lab[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ named-checkzone novapeak.lab /etc/bind/db.novapeak.lab
+[A
+[?2004lzone novapeak.lab/IN: loaded serial 2024010101
+OK
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkzone 19.168.192.in-addr.arpa [27mnamed-checkzone 19.168.192.in-addr.arpa 
+[?2004l/etc/bind/db.novapeak.lab.rev
+dns_master_load: stream-0x7631cb0048e0:1: unexpected end of line
+dns_master_load: stream-0x7631cb0048e0:1: unexpected end of input
+named-checkzone 19.168.192.in-addr.arpa /etc/bind/db.novapeak.lab.rev
+
+nn  ^C
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkzone 19.168.192.in-addr.arpa /etc/bind/db.novapeak.[27m[7ml[27m[7mlab.rev[27m
+[A[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ named-checkzone 19.168.192.in-addr.arpa /etc/bind/db.novapeak.lab.rev
+[A
+[?2004lzone 19.168.192.in-addr.arpa/IN: loaded serial 2024010101
+OK
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnano /etc/bind/db.novapeak.lab[27mnano /etc/bind/db.novapeak.lab
+[?2004l[?2004h[?1049h[22;0;0t[1;39r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[37;32H(B[0;7m[ Reading... ](B[m[37;31H(B[0;7m[ Read 7 lines ](B[m[H(B[0;7m  GNU nano 7.2 [13b/etc/bind/db.novapeak.lab [22b [1;76H(B[m[38d(B[0;7m^G(B[m Help[38;16H(B[0;7m^O(B[m Write Out   (B[0;7m^W(B[m Where Is    (B[0;7m^K(B[m Cut[38;61H(B[0;7m^T(B[m Execute[39d(B[0;7m^X(B[m Exit[39;16H(B[0;7m^R(B[m Read File   (B[0;7m^\(B[m Replace     (B[0;7m^U(B[m Paste[61G(B[0;7m^J(B[m Justify[2d$TTL 3600[3d@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800(B[0;7m>[4;1H(B[m@ IN NS ns1.novapeak.lab.[5dns1 IN A 192.168.19.10[6dwww IN A 192.168.19.20[7dmail IN A 192.168.19.30[8dapi IN A 192.168.19.1[2d[?12l[?25h[?25l[?12l[?25h[3d[?25l[?12l[?25h[4d[?25l[?12l[?25h[5d[?25l[?12l[?25h[6d[?25l[?12l[?25h[7d[?25l[?12l[?25h[8d[?25l[?12l[?25h[9d[?25l[?12l[?25h[A[?25l[?12l[?25h[8;22H[?25l[1;55H(B[0;7m*[76G(B[m[?12l[?25h[8;21H [?25l[?12l[?25h4[?25l[?12l[?25h0[?25l[37d(B[0;7mSave modified buffer? [54b [38;1H Y(B[m Yes[K[39d(B[0;7m N(B[m No  [39;16H (B[0;7m^C(B[m Cancel[K[37;23H[?12l[?25h[?25l[37;32H[1K (B[0;7m[ Cancelled ](B[m[K[38d(B[0;7m^G(B[m Help[38;16H(B[0;7m^O(B[m Write Out   (B[0;7m^W(B[m Where Is    (B[0;7m^K(B[m Cut[38;61H(B[0;7m^T(B[m Execute[39d(B[0;7m^X(B[m Exit[39;16H(B[0;7m^R(B[m Read File   (B[0;7m^\(B[m Replace     (B[0;7m^U(B[m Paste[61G(B[0;7m^J(B[m Justify[?12l[?25h[8;23H[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25h[2;10H[?25l[?12l[?25h[3;23H[?25l[?12l[?25h[4d[?25l[?12l[?25h[5d[39;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;39r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J[?2004h[?1h=[?1h=(B[0;7m  GNU nano 7.2 [16b/etc/bind/db.novapeak.lab * [22b [1;81H(B[m[2d$TTL 3600[3d@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800 3600(B[0;7m>[4;1H(B[m@ IN NS ns1.novapeak.lab.[5dns1 IN A 192.168.19.10[6dwww IN A 192.168.19.20[7dmail IN A 192.168.19.30[8dapi IN A 192.168.19.40[38d(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^W(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[?25l[?12l[?25h[5;23H[?25l[?12l[?25h[39;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;39r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J(B[0;7m  GNU nano 7.2 [16b/etc/bind/db.novapeak.lab * [18b[2d(B[m$TTL 3600[3d@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800[4d@ IN NS ns1.novapeak.lab.[5dns1 IN A 192.168.19.10[6dwww IN A 192.168.19.20[7dmail IN A 192.168.19.30[8dapi IN A 192.168.19.40[38d(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^W(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Lin[H[?2004h[?1h=[?1h=[38d[J[1;78H(B[0;7m      [1;82H(B[m[3;78H3600 )[38;1H(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^W(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[?25l[?12l[?25h[5;23H[?25l[?12l[?25h[39;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;39r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J(B[0;7m  GNU nano 7.2 [16b/etc/bind/db.novapeak.lab * [23b[2d(B[m$TTL 3600[3d@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800 3600[4d@ IN NS ns1.novapeak.lab.[5dns1 IN A 192.168.19.10[6dwww IN A 192.168.19.20[7dmail IN A 192.168.19.30[8dapi IN A 192.168.19.40[38d(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^W(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[H[?2004h[?1h=[?1h=[38d[J[1;32H(B[0;7m /etc/bind/db.novapeak.lab *[83G  [1;83H(B[m[3d)[38d(B[0;7m^G(B[m Help[15G(B[0;7m^O(B[m Write Out  (B[0;7m^W(B[m Where Is   (B[0;7m^K(B[m Cut[38;57H(B[0;7m^T(B[m Execute    (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[15G(B[0;7m^R(B[m Read File  (B[0;7m^\(B[m Replace    (B[0;7m^U(B[m Paste[57G(B[0;7m^J(B[m Justify    (B[0;7m^/(B[m Go To Line[?25l[?12l[?25h[5;23H[?25l[?12l[?25h[39;1H[?1049l[23;0;0t[?1l>[?1049h[22;0;0t[1;39r[?12l[?25h[39;49m]104(B[m[4l[?7h[H[2J(B[0;7m  GNU nano 7.2 [17b/etc/bind/db.novapeak.lab * [22b [2;1H(B[m$TTL 3600[3d@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010101 3600 1800 604800 3600 )[4;1H@ IN NS ns1.novapeak.lab.[5dns1 IN A 192.168.19.10[6dwww IN A 192.168.19.20[7dmail IN A 192.168.19.30[8dapi IN A 192.168.19.40[38d(B[0;7m^G(B[m Help[15G(B[0;7m^O(B[m Write Out  (B[0;7m^W(B[m Where Is   (B[0;7m^K(B[m Cut[38;57H(B[0;7m^T(B[m Execute    (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[15G(B[0;7m^R(B[m Read File  (B[0;7m^\(B[m Replace    (B[0;7m^U(B[m Paste[57G(B[0;7m^J(B[m Justify    (B[0;7m^/(B[m Go To Lin[?7le[?7h[H[?2004h[?1h=[?1h=[38d[J[1;32H(B[0;7m/etc/bind/db.novapeak.lab * [82G(B[m[38d(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^W(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[?25l[?12l[?25h[5;23H[?25l[?12l[?25h[?25l[?12l[?25h[A[?25l[?12l[?25h[A[?25l[?12l[?25hl[?25l[?12l[?25ha[?25l[?12l[?25hb[?25l[?12l[?25h.[?25l[?12l[?25h [?25l[?12l[?25ha[?25l[?12l[?25hd[?25l[?12l[?25hm[?25l[37d[?12l[?25h[3;32H[?25l[?12l[?25hn[?25l[?12l[?25h.[?25l[?12l[?25hn[?25l[?12l[?25ho[?25l[?12l[?25hv[?25l[?12l[?25ha[?25l[?12l[?25hp[?25l[?12l[?25he[?25l[?12l[?25ha[?25l[?12l[?25hk[?25l[?12l[?25h.[?25l[?12l[?25hl[?25l[?12l[?25ha[?25l[?12l[?25hb[?25l[?12l[?25h.[?25l[?12l[?25h [?25l[?12l[?25h([?25l[?12l[?25h [?25l[?12l[?25h2[?25l[?12l[?25h0[?25l[?12l[?25h2[?25l[?12l[?25h4[?25l[?12l[?25h0[?25l[?12l[?25h1[?25l[?12l[?25h0[?25l[?12l[?25h1[?25l[?12l[?25h0[?25l[?12l[?25h1[?25l[?12l[?25h [?25l[?12l[?25h3[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[1P[?25l[?12l[?25h2 3600 1800 604800 3600 )[3;60H[?25l[?12l[?25h[4;26H[?25l[?12l[?25h[5;23H[?25l[?12l[?25h[6d[?25l[?12l[?25h[7d0[?25l[?12l[?25h[8d[?25l[?12l[?25h[9d[?25l[37d(B[0;7mSave modified buffer? [60b [38;1H Y(B[m Yes[K[39d(B[0;7m N(B[m No  [14G   (B[0;7m^C(B[m Cancel[K[37;23H[?12l[?25h[?25l[38d(B[0;7m^G(B[m Help[38;21H(B[0;7mM-D(B[m DOS Format[41G(B[0;7mM-A(B[m Append[38;61H(B[0;7mM-B(B[m Backup File[39d(B[0;7m^C(B[m Cancel[17G    (B[0;7mM-M(B[m Mac Format[41G(B[0;7mM-P(B[m Prepend[39;61H(B[0;7m^T(B[m Browse[37d(B[0;7mFile Name to Write: /etc/bind/db.novapeak.lab(B[m[?12l[?25h[?25l[37;34H[1K (B[0;7m[ Writing... ](B[m[K[1;58H(B[0;7m [82G(B[m[37;34H(B[0;7m[ Wrote 7 lines ](B[m[J[39d[?12l[?25h[39;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mcat /etc/bind/db.novapeak.lab[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ cat /etc/bind/db.novapeak.lab
+[A
+[?2004l$TTL 3600
+@ IN SOA ns1.novapeak.lab. admin.novapeak.lab. ( 2024010102 3600 1800 604800 3600 )
+@ IN NS ns1.novapeak.lab.
+ns1 IN A 192.168.19.10
+www IN A 192.168.19.20
+mail IN A 192.168.19.30
+api IN A 192.168.19.40
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkzone novapeak.lab /etc/bind/db.novapeak.lab[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ named-checkzone novapeak.lab /etc/bind/db.novapeak.lab
+[A
+[?2004lzone novapeak.lab/IN: loaded serial 2024010102
+OK
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkzone 19.168.192.in-addr.arpa /etc/bind/db.novapeak.lab.re[27m[7mv[27m[7mv[27m[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ named-checkzone 19.168.192.in-addr.arpa /etc/bind/db.novapeak.lab.rev
+[?2004lzone 19.168.192.in-addr.arpa/IN: loaded serial 2024010101
+OK
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnamed-checkconf -z[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ named-checkconf -z
+[A
+[?2004lzone novapeak.lab/IN: loaded serial 2024010102
+zone 19.168.192.in-addr.arpa/IN: loaded serial 2024010101
+zone localhost/IN: loaded serial 2
+zone 127.in-addr.arpa/IN: loaded serial 1
+zone 0.in-addr.arpa/IN: loaded serial 1
+zone 255.in-addr.arpa/IN: loaded serial 1
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7msystemctl reload bind9[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ systemctl reload bind9
+[A
+[?2004l[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mpython3 /root/grading/check_lab.py --group lab01 --phase build[27m[01;32mroot@ubuntu[00m:[01;34m~[00m$ python3 /root/grading/check_lab.py --group lab01 --phase build
+[?2004l  [   2/2 ] C4   named-checkconf -z clean; named-checkzone clean
+  [   2/2 ] C5   dhcpd -t clean; service running
+  [   0/2 ] C1   client cannot reach named at 192.168.19.10 (timeout/no status). Check listen-on, allow-query, firewall, and that it serves on lan0.
+  [ 0.0/3 ] C2   ns1 expected 192.168.19.10 got nothing; www expected 192.168.19.20 got nothing; mail expected 192.168.19.30 got nothing; api expected 192.168.19.40 got nothing
+  [   0/2 ] C3   reverse lookup of 192.168.19.10 did not return ns1 (got nothing). Check the reverse zone and its PTR.
+  [   3/3 ] C6   client obtained a lease: 192.168.19.104
+  [ 2.0/2 ] C7   pool+netmask correct
+  [   2/2 ] C8   gateway advertised correctly
+  [   0/3 ] C9   DHCP advertises 8.8.8.8, expected the company DNS 192.168.19.10 -- this is the integration the whole project is about
+  [   1/1 ] C10  company domain advertised
+  [   0/3 ] C11  using the leased resolver 8.8.8.8, www did not resolve to 192.168.19.20 (got nothing). If the leased resolver is a public one, that is the integration bug.
+  --------------------------------------------------
+  TOTAL: 12.0 / 25
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mdig @192.168.19.10 ns1.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 www.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 mail.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 api.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 -x 192.168.19.10 +short[27m
+[A[A[A[A[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ dig @192.168.19.10 ns1.novapeak.lab A +short
+dig @192.168.19.10 www.novapeak.lab A +short
+dig @192.168.19.10 mail.novapeak.lab A +short
+dig @192.168.19.10 api.novapeak.lab A +short
+dig @192.168.19.10 -x 192.168.19.10 +short
+[A
+[?2004l;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.8-Ubuntu <<>> @192.168.19.10 ns1.novapeak.lab A +short
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.8-Ubuntu <<>> @192.168.19.10 www.novapeak.lab A +short
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.8-Ubuntu <<>> @192.168.19.10 mail.novapeak.lab A +short
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.8-Ubuntu <<>> @192.168.19.10 api.novapeak.lab A +short
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+;; communications error to 192.168.19.10#53: timed out
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.8-Ubuntu <<>> @192.168.19.10 -x 192.168.19.10 +short
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7msystemctl status bind9 --no-pager[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ systemctl status bind9 --no-pager
+[A
+[?2004l[0;1;32m●[0m named.service - BIND Domain Name Server
+     Loaded: loaded (]8;;file://ubuntu/usr/lib/systemd/system/named.service/usr/lib/systemd/system/named.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Tue 2026-10-27 15:28:33 UTC; 15min ago
+       Docs: ]8;;man:named(8)man:named(8)]8;;
+    Process: 2993 ExecReload=/usr/sbin/rndc reload (code=exited, status=0/SUCCESS)
+   Main PID: 2451 (named)
+     Status: "[0;1;36mrunning[0m"
+      Tasks: 5 (limit: 2237)
+     Memory: 40.1M (peak: 42.7M)
+        CPU: 65ms
+     CGroup: /system.slice/named.service
+             └─[0;38;5;245m2451 /usr/sbin/named -f -u bind[0m
+
+Oct 27 15:41:21 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving './NS…30#53
+Oct 27 15:41:21 ubuntu named[2451]: managed-keys-zone: Key 20326 for zone . i…lete)
+Oct 27 15:41:21 ubuntu named[2451]: managed-keys-zone: Key 38696 for zone . i…lete)
+Oct 27 15:41:21 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving './NS…29#53
+Oct 27 15:41:21 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving './NS…41#53
+Oct 27 15:41:21 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving './NS….4#53
+Oct 27 15:41:21 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving './NS…17#53
+Oct 27 15:41:21 ubuntu named[2451]: SERVFAIL unexpected RCODE resolving './NS…42#53
+Oct 27 15:41:21 ubuntu named[2451]: network unreachable resolving './NS/IN': …30#53
+Oct 27 15:41:21 ubuntu named[2451]: [0;1;39m[0;1;31m[0;1;39mresolver priming query complete: failure[0m
+Hint: Some lines were ellipsized, use -l to show in full.
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mss -lntup | grep ':53'[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ ss -lntup | grep ':53'
+[A
+[?2004ludp   UNCONN 0      0                          192.168.19.10[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=25))                      
+udp   UNCONN 0      0                             172.17.0.1[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=23))                      
+udp   UNCONN 0      0                             172.30.1.2[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=21))                      
+udp   UNCONN 0      0                              127.0.0.1[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=18))                      
+udp   UNCONN 0      0                             127.0.0.54[01;31m[K:53[m[K         0.0.0.0:*    users:(("systemd-resolve",pid=1209,fd=16))            
+udp   UNCONN 0      0                          127.0.0.53%lo[01;31m[K:53[m[K         0.0.0.0:*    users:(("systemd-resolve",pid=1209,fd=14))            
+udp   UNCONN 0      0                                  [::1][01;31m[K:53[m[K            [::]:*    users:(("named",pid=2451,fd=27))                      
+udp   UNCONN 0      0      [fe80::a22d:d8d:1300:f1e9]%enp1s0[01;31m[K:53[m[K            [::]:*    users:(("named",pid=2451,fd=29))                      
+udp   UNCONN 0      0         [fe80::e8d6:ff:feba:43d9]%lan0[01;31m[K:53[m[K            [::]:*    users:(("named",pid=2451,fd=31))                      
+tcp   LISTEN 0      10                             127.0.0.1[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=19))                      
+tcp   LISTEN 0      10                            172.17.0.1[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=24))                      
+tcp   LISTEN 0      10                         192.168.19.10[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=26))                      
+tcp   LISTEN 0      4096                       127.0.0.53%lo[01;31m[K:53[m[K         0.0.0.0:*    users:(("systemd-resolve",pid=1209,fd=15))            
+tcp   LISTEN 0      10                            172.30.1.2[01;31m[K:53[m[K         0.0.0.0:*    users:(("named",pid=2451,fd=22))                      
+tcp   LISTEN 0      4096                          127.0.0.54[01;31m[K:53[m[K         0.0.0.0:*    users:(("systemd-resolve",pid=1209,fd=17))            
+tcp   LISTEN 0      10     [fe80::a22d:d8d:1300:f1e9]%enp1s0[01;31m[K:53[m[K            [::]:*    users:(("named",pid=2451,fd=30))                      
+tcp   LISTEN 0      10        [fe80::e8d6:ff:feba:43d9]%lan0[01;31m[K:53[m[K            [::]:*    users:(("named",pid=2451,fd=32))                      
+tcp   LISTEN 0      10                                 [::1][01;31m[K:53[m[K            [::]:*    users:(("named",pid=2451,fd=28))                      
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7miptables -S[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ iptables -S
+[A
+[?2004l-P INPUT ACCEPT
+-P FORWARD ACCEPT
+-P OUTPUT ACCEPT
+-N DOCKER
+-N DOCKER-BRIDGE
+-N DOCKER-CT
+-N DOCKER-FORWARD
+-N DOCKER-INTERNAL
+-N DOCKER-USER
+-A INPUT -p udp -m udp --dport 53 -j DROP
+-A FORWARD -j DOCKER-USER
+-A FORWARD -j DOCKER-FORWARD
+-A DOCKER ! -i docker0 -o docker0 -j DROP
+-A DOCKER-BRIDGE -o docker0 -j DOCKER
+-A DOCKER-CT -o docker0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A DOCKER-FORWARD -j DOCKER-CT
+-A DOCKER-FORWARD -j DOCKER-INTERNAL
+-A DOCKER-FORWARD -j DOCKER-BRIDGE
+-A DOCKER-FORWARD -i docker0 -j ACCEPT
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnft list ruleset[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ nft list ruleset
+[A
+[?2004l# Warning: table ip nat is managed by iptables-nft, do not touch!
+table ip nat {
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 67 bytes 4870 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip daddr != 127.0.0.0/8 fib daddr type local counter packets 15 bytes 1308 jump DOCKER
+	}
+
+	chain POSTROUTING {
+		type nat hook postrouting priority srcnat; policy accept;
+		ip saddr 172.17.0.0/16 oifname != "docker0" counter packets 0 bytes 0 masquerade
+	}
+}
+# Warning: table ip filter is managed by iptables-nft, do not touch!
+table ip filter {
+	chain DOCKER {
+		iifname != "docker0" oifname "docker0" counter packets 0 bytes 0 drop
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+		iifname "docker0" counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-BRIDGE {
+		oifname "docker0" counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain DOCKER-CT {
+		oifname "docker0" ct state related,established counter packets 0 bytes 0 accept
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+
+	chain INPUT {
+		type filter hook input priority filter; policy accept;
+		udp dport 53 counter packets 27 bytes 2342 drop
+	}
+}
+# Warning: table ip6 nat is managed by iptables-nft, do not touch!
+table ip6 nat {
+	chain DOCKER {
+	}
+
+	chain PREROUTING {
+		type nat hook prerouting priority dstnat; policy accept;
+		fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+
+	chain OUTPUT {
+		type nat hook output priority dstnat; policy accept;
+		ip6 daddr != ::1 fib daddr type local counter packets 0 bytes 0 jump DOCKER
+	}
+}
+table ip6 filter {
+	chain DOCKER {
+	}
+
+	chain DOCKER-FORWARD {
+		counter packets 0 bytes 0 jump DOCKER-CT
+		counter packets 0 bytes 0 jump DOCKER-INTERNAL
+		counter packets 0 bytes 0 jump DOCKER-BRIDGE
+	}
+
+	chain DOCKER-BRIDGE {
+	}
+
+	chain DOCKER-CT {
+	}
+
+	chain DOCKER-INTERNAL {
+	}
+
+	chain FORWARD {
+		type filter hook forward priority filter; policy accept;
+		counter packets 0 bytes 0 jump DOCKER-USER
+		counter packets 0 bytes 0 jump DOCKER-FORWARD
+	}
+
+	chain DOCKER-USER {
+	}
+}
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7miptables -D INPUT -p udp -m udp --dport 53 -j DROP[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ iptables -D INPUT -p udp -m udp --dport 53 -j DROP
+[A
+[?2004l[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mdig @192.168.19.10 ns1.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 www.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 mail.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 api.novapeak.lab A +short[27m
+[7mdig @192.168.19.10 -x 192.168.19.10 +short[27m
+[A[A[A[A[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ dig @192.168.19.10 ns1.novapeak.lab A +short
+dig @192.168.19.10 www.novapeak.lab A +short
+dig @192.168.19.10 mail.novapeak.lab A +short
+dig @192.168.19.10 api.novapeak.lab A +short
+dig @192.168.19.10 -x 192.168.19.10 +short
+[A
+[?2004l192.168.19.10
+192.168.19.20
+192.168.19.30
+192.168.19.40
+ns1.novapeak.lab.
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mpython3 /root/grading/check_lab.py --group lab01 --phase build[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ python3 /root/grading/check_lab.py --group lab01 --phase build
+[A
+[?2004l  [   2/2 ] C4   named-checkconf -z clean; named-checkzone clean
+  [   2/2 ] C5   dhcpd -t clean; service running
+  [   2/2 ] C1   named is authoritative for novapeak.lab and reachable from the client.
+  [ 3.0/3 ] C2   all four A records correct
+  [   2/2 ] C3   reverse lookup of 192.168.19.10 returns ns1.
+  [   3/3 ] C6   client obtained a lease: 192.168.19.104
+  [ 2.0/2 ] C7   pool+netmask correct
+  [   2/2 ] C8   gateway advertised correctly
+  [   0/3 ] C9   DHCP advertises 8.8.8.8, expected the company DNS 192.168.19.10 -- this is the integration the whole project is about
+  [   1/1 ] C10  company domain advertised
+  [   0/3 ] C11  using the leased resolver 8.8.8.8, www did not resolve to 192.168.19.20 (got nothing). If the leased resolver is a public one, that is the integration bug.
+  --------------------------------------------------
+  TOTAL: 19.0 / 25
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mcat /etc/dhcp/dhcpd.conf[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ cat /etc/dhcp/dhcpd.conf
+[A
+[?2004loption domain-name "novapeak.lab";
+default-lease-time 3600;
+max-lease-time 7200;
+
+subnet 192.168.19.0 netmask 255.255.255.0 {
+	range 192.168.19.104 192.168.19.144;
+	option routers 192.168.19.1;
+	option domain-name-servers 8.8.8.8;
+}
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mcat /etc/default/isc-dhcp-server[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ cat /etc/default/isc-dhcp-server
+[A
+[?2004lINTERFACESv4="lan0"
+INTERFACESv6=""
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mdhcpd -t -cf /etc/dhcp/dhcpd.conf[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ dhcpd -t -cf /etc/dhcp/dhcpd.conf
+[A
+[?2004lInternet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+Config file: /etc/dhcp/dhcpd.conf
+Database file: /var/lib/dhcp/dhcpd.leases
+PID file: /var/run/dhcpd.pid
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnano /etc/dhcp/dhcpd.conf[27mnano /etc/dhcp/dhcpd.conf
+[?2004l[?2004h[?1049h[22;0;0t[1;39r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[37;35H(B[0;7m[ Reading... ](B[m[37;34H(B[0;7m[ Read 9 lines ](B[m[H(B[0;7m  GNU nano 7.2 [19b/etc/dhcp/dhcpd.conf [27b [1;82H(B[m[38d(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^W(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[2doption domain-name "novapeak.lab";[3ddefault-lease-time 3600;[4dmax-lease-time 7200;[6dsubnet 192.168.19.0 netmask 255.255.255.0 {[7;8H[38;5;208m[1K [39m(B[mrange 192.168.19.104 192.168.19.144;[8;8H[38;5;208m[1K [39m(B[moption routers 192.168.19.1;[9;8H[38;5;208m[1K [39m(B[moption domain-name-servers 8.8.8.8;[10d}[2d[?12l[?25h[?25l[?12l[?25h[3d[?25l[?12l[?25h[4d[?25l[?12l[?25h[5d[?25l[?12l[?25h[6d[?25l[?12l[?25h[7d[?25l[?12l[?25h[8d[?25l[?12l[?25h[9d[?25l[?12l[?25h[10d[?25l[?12l[?25h[A[?25l[?12l[?25h[9;44H[?25l[?12l[?25h[?25l[1;56H(B[0;7m*[82G(B[m[?12l[?25h[9;42H;[K[?25l[?12l[?25h;[K[?25l[?12l[?25h;[K[?25l[?12l[?25h;[K[?25l[?12l[?25h;[K[?25l[?12l[?25h;[K[?25l[?12l[?25h;[K[?25l[?12l[?25h1;[?25l[37d[K[?12l[?25h[9;37H9;[?25l[?12l[?25h2;[?25l[?12l[?25h.;[?25l[?12l[?25h1;[?25l[?12l[?25h6;[?25l[?12l[?25h8;[?25l[?12l[?25h.;[?25l[?12l[?25h9;[?25l[?12l[?25h0;[?25l[?12l[?25h.;[?25l[?12l[?25h1;[?25l[?12l[?25h0;[?25l[?12l[?25h;[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h[?25l[?12l[?25h.10;[K[?25l[?12l[?25h.10;[K[?25l[?12l[?25h1.10;[?25l[?12l[?25h9.10;[?25l[?12l[?25h.10;[?25l[37d(B[0;7mSave modified buffer? [60b [38;1H Y(B[m Yes[K[39d(B[0;7m N(B[m No  [14G   (B[0;7m^C(B[m Cancel[K[37;23H[?12l[?25h[?25l[38d(B[0;7m^G(B[m Help[38;21H(B[0;7mM-D(B[m DOS Format[41G(B[0;7mM-A(B[m Append[38;61H(B[0;7mM-B(B[m Backup File[39d(B[0;7m^C(B[m Cancel[17G    (B[0;7mM-M(B[m Mac Format[41G(B[0;7mM-P(B[m Prepend[39;61H(B[0;7m^T(B[m Browse[37d(B[0;7mFile Name to Write: /etc/dhcp/dhcpd.conf(B[m[?12l[?25h[?25l[34G[1K (B[0;7m[ Writing... ](B[m[K[1;56H(B[0;7m [82G(B[m[37;34H(B[0;7m[ Wrote 9 lines ](B[m[J[39d[?12l[?25h[39;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ cat /s etc/dhcp/dhcp pd.conf
+[?2004loption domain-name "novapeak.lab";
+default-lease-time 3600;
+max-lease-time 7200;
+
+subnet 192.168.19.0 netmask 255.255.255.0 {
+	range 192.168.19.104 192.168.19.144;
+	option routers 192.168.19.1;
+	option domain-name-servers 192.168.19.10;
+}
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [7mcat /etc/default/isc-dhcp-server[27mcat /etc/default/isc-dhcp-server
+[?2004lINTERFACESv4="lan0"
+INTERFACESv6=""
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mdhcpd -t -cf /etc/dhcp/dhcpd.conf[27mdhcpd -t -cf /etc/dhcp/dhcpd.conf
+[?2004lInternet Systems Consortium DHCP Server 4.4.3-P1
+Copyright 2004-2022 Internet Systems Consortium.
+All rights reserved.
+For info, please visit https://www.isc.org/software/dhcp/
+Config file: /etc/dhcp/dhcpd.conf
+Database file: /var/lib/dhcp/dhcpd.leases
+PID file: /var/run/dhcpd.pid
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mnano /etc/dhcp/dhcpd.conf[27mnano /etc/dhcp/dhcpd.conf
+[?2004l[?2004h[?1049h[22;0;0t[1;39r(B[m[4l[?7h[39;49m[?1h=[?1h=[?25l[39;49m(B[m[H[2J[37;35H(B[0;7m[ Reading... ](B[m[37;34H(B[0;7m[ Read 9 lines ](B[m[H(B[0;7m  GNU nano 7.2 [19b/etc/dhcp/dhcpd.conf [27b [1;82H(B[m[38d(B[0;7m^G(B[m Help[14G(B[0;7m^O(B[m Write Out (B[0;7m^W(B[m Where Is  (B[0;7m^K(B[m Cut[53G(B[0;7m^T(B[m Execute   (B[0;7m^C(B[m Location[39d(B[0;7m^X(B[m Exit[14G(B[0;7m^R(B[m Read File (B[0;7m^\(B[m Replace   (B[0;7m^U(B[m Paste     (B[0;7m^J(B[m Justify   (B[0;7m^/(B[m Go To Line[2doption domain-name "novapeak.lab";[3ddefault-lease-time 3600;[4dmax-lease-time 7200;[6dsubnet 192.168.19.0 netmask 255.255.255.0 {[7;8H[38;5;208m[1K [39m(B[mrange 192.168.19.104 192.168.19.144;[8;8H[38;5;208m[1K [39m(B[moption routers 192.168.19.1;[9;8H[38;5;208m[1K [39m(B[moption domain-name-servers 192.168.19.10;[10d}[2d[?12l[?25h[?25l[37d[J[39d[?12l[?25h[39;1H[?1049l[23;0;0t[?1l>[?2004l[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [7msystemctl restart isc-dhcp-server[27msystemctl restart isc-dhcp-server
+[?2004l[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7msystemctl status isc-dhcp-server --no-pager[27m
+[A[01;32mroot@ubuntu[00m:[01;34m~[00m$ systemctl status isc-dhcp-server --no-pager
+[A
+[?2004l[0;1;32m●[0m isc-dhcp-server.service - ISC DHCP IPv4 server
+     Loaded: loaded (]8;;file://ubuntu/usr/lib/systemd/system/isc-dhcp-server.service/usr/lib/systemd/system/isc-dhcp-server.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Tue 2026-10-27 15:49:06 UTC; 8s ago
+       Docs: ]8;;man:dhcpd(8)man:dhcpd(8)]8;;
+   Main PID: 3440 (dhcpd)
+      Tasks: 1 (limit: 2237)
+     Memory: 3.7M (peak: 3.9M)
+        CPU: 5ms
+     CGroup: /system.slice/isc-dhcp-server.service
+             └─[0;38;5;245m3440 dhcpd -user dhcpd -group dhcpd -f -4 -pf /run/dhcp-server/dhcp…[0m
+
+Oct 27 15:49:06 ubuntu sh[3440]: PID file: /run/dhcp-server/dhcpd.pid
+Oct 27 15:49:06 ubuntu sh[3440]: Wrote 1 leases to leases file.
+Oct 27 15:49:06 ubuntu dhcpd[3440]: Wrote 1 leases to leases file.
+Oct 27 15:49:06 ubuntu dhcpd[3440]: Listening on LPF/lan0/22:c5:ba:ee:85:23/1….0/24
+Oct 27 15:49:06 ubuntu sh[3440]: Listening on LPF/lan0/22:c5:ba:ee:85:23/192.….0/24
+Oct 27 15:49:06 ubuntu sh[3440]: Sending on   LPF/lan0/22:c5:ba:ee:85:23/192.….0/24
+Oct 27 15:49:06 ubuntu sh[3440]: Sending on   Socket/fallback/fallback-net
+Oct 27 15:49:06 ubuntu dhcpd[3440]: Sending on   LPF/lan0/22:c5:ba:ee:85:23/1….0/24
+Oct 27 15:49:06 ubuntu dhcpd[3440]: Sending on   Socket/fallback/fallback-net
+Oct 27 15:49:06 ubuntu dhcpd[3440]: Server starting service.
+Hint: Some lines were ellipsized, use -l to show in full.
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [K[7mpython3 /root/grading/check_lab.py --group lab01 --phase build[27m[01;32mroot@ubuntu[00m:[01;34m~[00m$ python3 /root/grading/check_lab.py --group lab01 --phase build
+[?2004l  [   2/2 ] C4   named-checkconf -z clean; named-checkzone clean
+  [   2/2 ] C5   dhcpd -t clean; service running
+  [   2/2 ] C1   named is authoritative for novapeak.lab and reachable from the client.
+  [ 3.0/3 ] C2   all four A records correct
+  [   2/2 ] C3   reverse lookup of 192.168.19.10 returns ns1.
+  [   3/3 ] C6   client obtained a lease: 192.168.19.104
+  [ 2.0/2 ] C7   pool+netmask correct
+  [   2/2 ] C8   gateway advertised correctly
+  [   3/3 ] C9   DHCP advertises the company DNS (192.168.19.10)
+  [   1/1 ] C10  company domain advertised
+  [   3/3 ] C11  client resolves www via the leased resolver
+  --------------------------------------------------
+  TOTAL: 25.0 / 25
+[?2004h[01;32mroot@ubuntu[00m:[01;34m~[00m$ [Kexit
+[?2004lexit
+
+Script done on 2026-10-27 15:49:39+00:00 [COMMAND_EXIT_CODE="0"]
