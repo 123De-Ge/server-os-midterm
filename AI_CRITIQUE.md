@@ -16,8 +16,6 @@ Group -Twizz
 | Claude (5.5 Sonnet) | Submitted system log traces and netstat/iptables context to analyze why BIND DNS requests timed out despite the service running. |
 | Gemini (3.6 Flash) | Cross-referenced zone files (`db.novapeak.lab` vs `db.novapeak.lab.rev`) and checked BIND status log messages regarding SOA serials and root hints. |
 
-(If you used no AI, write "None" and say how you worked instead.)
-
 ## Part 3b: Confirm you diagnosed first
 We completed our own diagnosis (INCIDENT_LOG.md) before the comparison below.
 Briefly, the faults WE found on our own:
