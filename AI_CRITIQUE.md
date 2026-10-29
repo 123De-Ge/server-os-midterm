@@ -1,6 +1,13 @@
 # AI Usage and Critique
 
-Group: Twizz   Members: Saw James Htun Hla Baw (6705142031), Zaw Ye Yint Htoo (6705142041), Khin Sandar Htun (6705142033), Arnt Htoo Lwin (6705142035), Rissit Biswas (6705142002)
+Group -Twizz 
+| Members | ID |
+|---|---|
+| Saw James Htun Hla Baw | 6705142031 |
+| Zaw Ye Yint Htoo | 6705142041 |
+| Khin Sandar Htun | 6705142033 | 
+| Arnt Htoo Lwin | 6705142035 | 
+| Rissit Biswas | 6705142002 |
 
 ## Part 3a: Declaration (required)
 | AI tool | What we used it for |
